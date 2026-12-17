@@ -1,0 +1,476 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #151918;
+    color: #eeeeee;
+    font-family: sans-serif;
+}
+
+header {
+    padding: 25px;
+    text-align: center;
+    background: #202725;
+    border-bottom: 1px solid #39443f;
+}
+
+header h1 {
+    margin: 0;
+    color: #d5b56a;
+    letter-spacing: 3px;
+}
+
+header p {
+    color: #9da9a2;
+}
+
+main {
+    max-width: 850px;
+    margin: 30px auto;
+    padding: 15px;
+}
+
+.panel {
+    background: #202725;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #39443f;
+}
+
+h2 {
+    color: #d5b56a;
+    margin-top: 0;
+}
+
+label {
+    display: block;
+    margin-top: 18px;
+    margin-bottom: 7px;
+    color: #c4cec7;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    background: #151918;
+    color: white;
+    border: 1px solid #59665e;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 7px;
+    background: #b89954;
+    color: #151918;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #d5b56a;
+}
+
+button.secondary {
+    background: #39443f;
+    color: white;
+}
+
+button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.players {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.player, .score-card {
+    background: #2b3531;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #46534b;
+}
+
+.player h3, .score-card h3 {
+    color: #d5b56a;
+    margin-top: 0;
+}
+
+.score-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.score-card strong {
+    font-size: 23px;
+}
+
+.score-card .negative-score {
+    color: #ff7777;
+}
+
+.score-card .zero-score {
+    color: #d5b56a;
+}
+
+.total {
+    text-align: right;
+    color: #d5b56a;
+}
+
+.controls {
+    margin-top: 15px;
+}
+
+.round-display {
+    text-align: center;
+    padding: 18px;
+    background: #2b3531;
+    border-radius: 8px;
+    border: 1px solid #59665e;
+    color: #d5b56a;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.round-display small {
+    display: block;
+    color: #c4cec7;
+    font-size: 14px;
+    margin-top: 8px;
+    font-weight: normal;
+}
+
+/* プレイヤー操作 */
+
+.player-name-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 8px 0;
+    flex-wrap: wrap;
+}
+
+.player-name {
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+.riichi-name,
+.riichi-label {
+    color: #ffd43b;
+}
+
+.riichi-label {
+    background: rgba(255, 212, 59, 0.12);
+    border: 1px solid #ffd43b;
+    border-radius: 5px;
+    padding: 3px 7px;
+    font-size: 0.75rem;
+    font-weight: bold;
+}
+
+.player-actions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-top: 10px;
+}
+
+.player-actions button {
+    margin: 0;
+    padding: 10px 4px;
+    font-size: 13px;
+}
+
+.player-actions .riichi-active {
+    background: #d5b56a;
+    color: #151918;
+}
+
+.player-actions .ron-button {
+    background: #a85d50;
+    color: white;
+}
+
+.player-actions .tsumo-button {
+    background: #527d69;
+    color: white;
+}
+
+/* 点数プレビュー */
+
+.preview {
+    background: #29352f;
+    padding: 18px;
+    margin-top: 20px;
+    border-radius: 8px;
+    color: #d5b56a;
+    line-height: 1.8;
+}
+
+/* 履歴 */
+
+.history-item {
+    padding: 12px;
+    margin-top: 10px;
+    background: #2b3531;
+    border-radius: 7px;
+    border-left: 3px solid #b89954;
+}
+
+/* 流局 */
+
+.draw-button {
+    background: #a85d50;
+    color: white;
+}
+
+.draw-button:hover {
+    background: #c57465;
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.75);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.modal-content {
+    width: 100%;
+    max-width: 450px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #202725;
+    border: 1px solid #59665e;
+    border-radius: 12px;
+    padding: 22px;
+}
+
+.tenpai-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.tenpai-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #2b3531;
+    border: 1px solid #46534b;
+    border-radius: 7px;
+    padding: 12px;
+    margin: 0;
+}
+
+.tenpai-option input {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    accent-color: #d5b56a;
+}
+
+/* 対局終了画面 */
+
+.result-reason {
+    color: #d5b56a;
+    font-size: 18px;
+    text-align: center;
+}
+
+.ranking-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    margin-top: 10px;
+    background: #2b3531;
+    border: 1px solid #46534b;
+    border-radius: 8px;
+}
+
+.ranking-item.first {
+    border-color: #d5b56a;
+}
+
+.rank-number {
+    color: #d5b56a;
+    font-size: 20px;
+    font-weight: bold;
+    min-width: 45px;
+}
+
+.rank-name {
+    flex: 1;
+    font-weight: bold;
+}
+
+.rank-score {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.result-info-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #39443f;
+}
+
+.result-info-row:last-child {
+    border-bottom: none;
+}
+
+/* 統計 */
+
+.stat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.stat-card {
+    background: #2b3531;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.stat-card small {
+    display: block;
+    color: #9da9a2;
+    margin-bottom: 7px;
+}
+
+.stat-card strong {
+    color: #d5b56a;
+    font-size: 22px;
+}
+
+.player-stat {
+    padding: 14px;
+    margin-top: 10px;
+    background: #2b3531;
+    border-radius: 8px;
+}
+
+.player-stat h3 {
+    color: #d5b56a;
+    margin: 0 0 8px;
+}
+
+.match-item {
+    padding: 14px;
+    margin-top: 10px;
+    background: #2b3531;
+    border-radius: 8px;
+    border-left: 3px solid #b89954;
+}
+
+.match-item small {
+    display: block;
+    color: #9da9a2;
+    margin-top: 5px;
+}
+
+.game-ended {
+    color: #ff7777;
+    font-weight: bold;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.win-panel {
+    max-width: 600px;
+    margin: 30px auto;
+}
+
+@media(max-width: 600px) {
+    main {
+        margin: 15px auto;
+        padding: 10px;
+    }
+
+    .players {
+        grid-template-columns: 1fr;
+    }
+
+    .panel {
+        padding: 18px;
+    }
+
+    .modal-content {
+        padding: 18px;
+    }
+
+    .ranking-item {
+        flex-wrap: wrap;
+    }
+}
+/* 日別収支 */
+
+.daily-group {
+    background: #2b3531;
+    padding: 15px;
+    margin-top: 12px;
+    border-radius: 8px;
+}
+
+.daily-group h3 {
+    color: #d5b56a;
+    margin: 0 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #46534b;
+}
+
+.daily-player {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 9px 3px;
+    border-bottom: 1px solid #39443f;
+}
+
+.daily-player:last-child {
+    border-bottom: none;
+}
+
+.daily-player strong {
+    font-size: 17px;
+}
+
+.daily-positive {
+    color: #79c99a;
+}
+
+.daily-negative {
+    color: #ff7777;
+}
+
+.daily-zero {
+    color: #d5b56a;
+}
