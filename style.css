@@ -813,19 +813,30 @@ button:disabled {
         white-space: nowrap;
     }
 
- /* 左右のカードは元の向きを維持 */
-.seat-left .seat-card,
-.seat-right .seat-card {
-    width: 125px;
-    min-height: 90px;
-    height: 90px;
-}
+/* =================================
+   全プレイヤーのカードサイズ統一
+================================= */
 
-/* 上下のカードも元の向きを維持 */
+/* 上下のカード */
 .seat-top .seat-card,
 .seat-bottom .seat-card {
-    width: 100%;
-    min-height: 0;
+    width: 150px;
+    height: 105px;
+    min-width: 150px;
+    min-height: 105px;
+    max-width: 150px;
+    max-height: 105px;
+}
+
+/* 左右のカード：回転を考慮して縦横を反転 */
+.seat-left .seat-card,
+.seat-right .seat-card {
+    width: 105px;
+    height: 150px;
+    min-width: 105px;
+    min-height: 150px;
+    max-width: 105px;
+    max-height: 150px;
 }
     /* 空席 */
     .empty-seat-card {
