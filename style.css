@@ -799,18 +799,18 @@ button:disabled {
         white-space: nowrap;
     }
 
-    /* 左右のカード：縦長 */
+      /* 左右のカード：画面上で縦長 */
     .seat-left .seat-card,
     .seat-right .seat-card {
-        width: 125px !important;
-        height: 90px !important;
-        min-width: 125px !important;
-        min-height: 90px !important;
-        max-width: 125px !important;
-        max-height: 90px !important;
+        width: 90px !important;
+        height: 150px !important;
+        min-width: 90px !important;
+        min-height: 150px !important;
+        max-width: 90px !important;
+        max-height: 150px !important;
     }
 
-    /* 上下のカード：横長 */
+    /* 上下のカード：画面上で横長 */
     .seat-top .seat-card,
     .seat-bottom .seat-card {
         width: 150px !important;
