@@ -1,0 +1,906 @@
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: #151918;
+    color: #eeeeee;
+    font-family: sans-serif;
+}
+
+header {
+    padding: 22px;
+    text-align: center;
+    background: #202725;
+    border-bottom: 1px solid #39443f;
+}
+
+header h1 {
+    margin: 0;
+    color: #d5b56a;
+    letter-spacing: 3px;
+}
+
+header p {
+    color: #9da9a2;
+    margin-bottom: 0;
+}
+
+main {
+    max-width: 900px;
+    margin: 28px auto;
+    padding: 15px;
+}
+
+.panel {
+    background: #202725;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #39443f;
+}
+
+h2 {
+    color: #d5b56a;
+    margin-top: 0;
+}
+
+label {
+    display: block;
+    margin-top: 18px;
+    margin-bottom: 7px;
+    color: #c4cec7;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    background: #151918;
+    color: white;
+    border: 1px solid #59665e;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 20px;
+    border: 0;
+    border-radius: 7px;
+    background: #b89954;
+    color: #151918;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #d5b56a;
+}
+
+button.secondary {
+    background: #39443f;
+    color: white;
+}
+
+button:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+}
+
+.player, .score-card {
+    background: #2b3531;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #46534b;
+}
+
+.player h3, .score-card h3 {
+    color: #d5b56a;
+    margin: 0 0 8px;
+}
+
+.controls {
+    margin-top: 15px;
+}
+
+/* ================= 雀卓レイアウト ================= */
+
+.game-main {
+    max-width: 1250px;
+}
+
+.table-panel {
+    overflow: hidden;
+}
+
+.seat-controls {
+    max-width: 360px;
+    margin: 0 auto 18px;
+    padding: 12px 15px;
+    background: #2b3531;
+    border: 1px solid #46534b;
+    border-radius: 9px;
+}
+
+.seat-controls label {
+    margin-top: 0;
+}
+
+.seat-controls small {
+    display: block;
+    color: #9da9a2;
+    line-height: 1.5;
+    margin-top: 8px;
+}
+
+.table-scroll {
+    width: 100%;
+    overflow-x: auto;
+    padding: 8px 4px 16px;
+}
+
+.seat-layout {
+    min-width: 760px;
+    min-height: 680px;
+    display: grid;
+    grid-template-columns: minmax(210px, 1fr) minmax(220px, 1.05fr) minmax(210px, 1fr);
+    grid-template-rows: 190px 260px 190px;
+    grid-template-areas:
+        ". top ."
+        "left center right"
+        ". bottom .";
+    gap: 8px;
+    align-items: center;
+    justify-items: center;
+    padding: 8px;
+    background: radial-gradient(ellipse at center, #24513e 0%, #173a2d 72%, #10271f 100%);
+    border: 8px solid #765a35;
+    border-radius: 24px;
+    box-shadow: inset 0 0 0 3px #b89954, 0 8px 22px #0008;
+}
+
+.seat-slot {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+}
+
+.seat-top { grid-area: top; }
+.seat-left { grid-area: left; }
+.seat-right { grid-area: right; }
+.seat-bottom { grid-area: bottom; }
+
+.seat-card {
+    width: 100%;
+    max-width: 250px;
+    min-height: 160px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 7px;
+    box-shadow: 0 4px 12px #0005;
+}
+
+.seat-card h3 {
+    font-size: 15px;
+}
+
+.seat-card .player-name-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+.player-name {
+    font-size: 16px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.riichi-name, .riichi-label {
+    color: #ffd43b;
+}
+
+.riichi-label {
+    background: #ffd43b1f;
+    border: 1px solid #ffd43b;
+    border-radius: 5px;
+    padding: 2px 6px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.seat-score {
+    font-size: 22px;
+}
+
+.negative-score { color: #ff7777; }
+.zero-score { color: #d5b56a; }
+
+.player-actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+    margin-top: 4px;
+}
+
+.player-actions button {
+    margin: 0;
+    padding: 11px 3px;
+    font-size: 13px;
+    min-height: 42px;
+}
+
+.player-actions .riichi-active {
+    background: #d5b56a;
+    color: #151918;
+}
+
+.player-actions .ron-button {
+    background: #a85d50;
+    color: white;
+}
+
+.player-actions .tsumo-button {
+    background: #527d69;
+    color: white;
+}
+
+.seat-top .seat-card {
+    transform: rotate(180deg);
+}
+
+.seat-left .seat-card {
+    width: 220px;
+    min-height: 160px;
+    transform: rotate(90deg);
+}
+
+.seat-right .seat-card {
+    width: 220px;
+    min-height: 160px;
+    transform: rotate(-90deg);
+}
+
+.empty-seat-card {
+    width: 85%;
+    min-height: 130px;
+    border: 2px dashed #9da9a277;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    color: #d4e0d8;
+    background: #ffffff08;
+}
+
+.empty-seat-card small {
+    color: #9da9a2;
+}
+
+.empty-seat-icon {
+    font-size: 28px;
+    color: #d5b56a;
+}
+
+.table-center {
+    grid-area: center;
+    width: 100%;
+    max-width: 250px;
+    padding: 14px;
+    text-align: center;
+    background: #142d24d9;
+    border: 1px solid #b8995488;
+    border-radius: 14px;
+    box-shadow: 0 5px 16px #0005;
+}
+
+.round-display {
+    color: #d5b56a;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.round-display small {
+    display: block;
+    color: #dce5df;
+    font-size: 13px;
+    margin-top: 7px;
+    font-weight: normal;
+}
+
+.table-center-pot {
+    color: #f0d99c;
+    font-size: 14px;
+    margin-top: 14px;
+}
+
+.total {
+    color: #d5b56a;
+    font-size: 13px;
+    margin: 12px 0 0;
+}
+
+/* 中央の流局・メニューボタン */
+
+.center-actions {
+    display: grid;
+    grid-template-columns: 1fr 52px;
+    gap: 8px;
+    align-items: center;
+    margin-top: 12px;
+}
+
+.center-actions button {
+    margin: 0;
+    min-height: 46px;
+    padding: 10px;
+}
+
+.center-actions .draw-button {
+    background: #a85d50;
+    color: white;
+}
+
+.center-actions .menu-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    background: #39443f;
+    padding: 8px;
+}
+
+.menu-button span {
+    display: block;
+    width: 23px;
+    height: 2px;
+    background: #eeeeee;
+    border-radius: 2px;
+}
+
+.compact-panel {
+    max-width: 850px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.preview {
+    background: #29352f;
+    padding: 18px;
+    margin-top: 20px;
+    border-radius: 8px;
+    color: #d5b56a;
+    line-height: 1.8;
+}
+
+.history-item, .match-item {
+    padding: 12px;
+    margin-top: 10px;
+    background: #2b3531;
+    border-radius: 7px;
+    border-left: 3px solid #b89954;
+}
+
+.draw-button {
+    background: #a85d50;
+    color: white;
+}
+
+.draw-button:hover {
+    background: #c57465;
+}
+
+/* ================= モーダル ================= */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: #000b;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.modal-content {
+    width: 100%;
+    max-width: 450px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #202725;
+    border: 1px solid #59665e;
+    border-radius: 12px;
+    padding: 22px;
+}
+
+.game-menu-content {
+    max-width: 500px;
+}
+
+.game-menu-content .seat-controls {
+    margin: 0 0 14px;
+}
+
+.game-menu-content button {
+    margin-top: 12px;
+}
+
+.menu-history-title {
+    color: #d5b56a;
+    margin: 22px 0 8px;
+}
+
+.menu-history-title + #history {
+    max-height: 32vh;
+    overflow-y: auto;
+}
+
+.tenpai-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.tenpai-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #2b3531;
+    border: 1px solid #46534b;
+    border-radius: 7px;
+    padding: 12px;
+    margin: 0;
+}
+
+.tenpai-option input {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    accent-color: #d5b56a;
+}
+
+.result-reason {
+    color: #d5b56a;
+    font-size: 18px;
+    text-align: center;
+}
+
+.ranking-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    margin-top: 10px;
+    background: #2b3531;
+    border: 1px solid #46534b;
+    border-radius: 8px;
+}
+
+.ranking-item.first {
+    border-color: #d5b56a;
+}
+
+.rank-number {
+    color: #d5b56a;
+    font-size: 20px;
+    font-weight: bold;
+    min-width: 45px;
+}
+
+.rank-name {
+    flex: 1;
+    font-weight: bold;
+}
+
+.rank-score {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.result-info-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #39443f;
+}
+
+.result-info-row:last-child {
+    border-bottom: 0;
+}
+
+.stat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.stat-card {
+    background: #2b3531;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.stat-card small, .match-item small {
+    display: block;
+    color: #9da9a2;
+    margin-bottom: 7px;
+}
+
+.stat-card strong {
+    color: #d5b56a;
+    font-size: 22px;
+}
+
+.player-stat {
+    padding: 14px;
+    margin-top: 10px;
+    background: #2b3531;
+    border-radius: 8px;
+}
+
+.player-stat h3 {
+    color: #d5b56a;
+    margin: 0 0 8px;
+}
+
+.match-item small {
+    margin-top: 5px;
+}
+
+.daily-group {
+    background: #2b3531;
+    padding: 15px;
+    margin-top: 12px;
+    border-radius: 8px;
+}
+
+.daily-group h3 {
+    color: #d5b56a;
+    margin: 0 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #46534b;
+}
+
+.daily-player {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 9px 3px;
+    border-bottom: 1px solid #39443f;
+}
+
+.daily-player:last-child {
+    border-bottom: 0;
+}
+
+.daily-player strong {
+    font-size: 17px;
+}
+
+.daily-positive { color: #79c99a; }
+.daily-negative { color: #ff7777; }
+.daily-zero { color: #d5b56a; }
+
+.game-ended {
+    color: #ff7777;
+    font-weight: bold;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.win-panel {
+    max-width: 600px;
+    margin: 30px auto;
+}
+
+
+
+
+
+/* =========================================
+   スマホ版：画面内に雀卓全体を収める
+   ========================================= */
+
+@media screen and (max-width: 600px) {
+
+    /* ゲーム画面 */
+    #gameView {
+        width: 100%;
+        height: 100dvh;
+        overflow: hidden;
+    }
+
+    #gameView header {
+        height: 36px;
+        padding: 7px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #gameView header h1 {
+        font-size: 17px;
+        line-height: 22px;
+    }
+
+    #gameView header p {
+        display: none;
+    }
+
+    /* 外側の余白をなくす */
+    .game-main {
+        width: 100%;
+        height: calc(100dvh - 36px);
+        max-width: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .table-panel {
+        width: 100%;
+        height: 100%;
+        padding: 0;
+        margin: 0;
+        border: 0;
+        border-radius: 0;
+        overflow: hidden;
+    }
+
+    .table-panel > h2 {
+        display: none;
+    }
+
+    /* 雀卓を表示する領域 */
+    .table-scroll {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        padding: 0;
+        overflow: hidden;
+    }
+
+    /* 雀卓本体 */
+    #scoreBoard.seat-layout {
+        position: absolute;
+
+        top: 50%;
+        left: 50%;
+
+        width: calc(100dvh - 48px);
+        height: calc(100vw - 12px);
+
+        min-width: 0;
+        min-height: 0;
+
+        transform: translate(-50%, -50%) rotate(90deg);
+        transform-origin: center center;
+
+        display: grid;
+
+        grid-template-columns:
+            minmax(0, 1fr)
+            minmax(0, 1.05fr)
+            minmax(0, 1fr);
+
+        grid-template-rows:
+            minmax(0, 1fr)
+            minmax(0, 1.4fr)
+            minmax(0, 1fr);
+
+        gap: 4px;
+        padding: 5px;
+        border-width: 5px;
+        border-radius: 14px;
+
+        box-sizing: border-box;
+    }
+
+    /* 各座席 */
+    .seat-slot {
+        width: 100%;
+        height: 100%;
+        min-width: 0;
+        min-height: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* カードの基本設定 */
+    .seat-card {
+        width: 100%;
+        max-width: none;
+        min-width: 0;
+        min-height: 0;
+        height: 100%;
+
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        grid-template-rows: auto auto auto;
+
+        align-content: center;
+        align-items: center;
+        gap: 3px;
+
+        padding: 5px;
+        overflow: hidden;
+    }
+
+    /* 風 */
+    .seat-card h3 {
+        grid-column: 1;
+        grid-row: 1;
+        margin: 0;
+        font-size: 11px;
+        white-space: nowrap;
+    }
+
+    /* 名前 */
+    .seat-card .player-name-row {
+        grid-column: 2;
+        grid-row: 1;
+
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: center;
+        gap: 2px;
+
+        min-width: 0;
+        overflow: hidden;
+    }
+
+    .seat-card .player-name {
+        min-width: 0;
+        font-size: 11px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .seat-card .riichi-label {
+        flex-shrink: 0;
+        font-size: 9px;
+        padding: 1px 3px;
+    }
+
+    /* 点数 */
+    .seat-card .seat-score {
+        grid-column: 1 / -1;
+        grid-row: 2;
+
+        margin: 0;
+        font-size: 17px;
+        white-space: nowrap;
+    }
+
+    /* 操作ボタン */
+    .seat-card .player-actions {
+        grid-column: 1 / -1;
+        grid-row: 3;
+
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+
+        gap: 3px;
+        width: 100%;
+        margin: 0;
+    }
+
+    .seat-card .player-actions button {
+        width: 100%;
+        min-width: 0;
+        min-height: 27px;
+
+        margin: 0;
+        padding: 2px 0;
+
+        font-size: 10px;
+        white-space: nowrap;
+    }
+
+    /* 左右のカードは元の向きを維持 */
+    .seat-left .seat-card,
+    .seat-right .seat-card {
+        width: 125px;
+        min-height: 90px;
+        height: 90px;
+    }
+
+    /* 上下のカードも元の向きを維持 */
+    .seat-top .seat-card,
+    .seat-bottom .seat-card {
+        width: 100%;
+        min-height: 0;
+    }
+
+    /* 空席 */
+    .empty-seat-card {
+        width: 85%;
+        height: 85%;
+        min-height: 0;
+        padding: 4px;
+        gap: 3px;
+        font-size: 11px;
+    }
+
+    .empty-seat-icon {
+        font-size: 18px;
+    }
+
+    /* 中央 */
+    .table-center {
+        width: 100%;
+        max-width: none;
+        min-width: 0;
+        min-height: 0;
+
+        padding: 6px;
+        overflow: hidden;
+    }
+
+    .round-display {
+        font-size: 19px;
+    }
+
+    .round-display small {
+        font-size: 11px;
+        margin-top: 3px;
+    }
+
+    .table-center-pot {
+        font-size: 11px;
+        margin-top: 5px;
+    }
+
+    .total {
+        font-size: 11px;
+        margin-top: 5px;
+    }
+
+    .center-actions {
+        grid-template-columns: 1fr 38px;
+        gap: 4px;
+        margin-top: 6px;
+    }
+
+    .center-actions button {
+        min-height: 32px;
+        padding: 4px;
+        font-size: 11px;
+    }
+
+    .menu-button span {
+        width: 18px;
+    }
+}
+
+/* スマホ版：全プレイヤーカードのサイズ統一 */
+@media screen and (max-width: 600px) {
+
+    .seat-top .seat-card,
+    .seat-bottom .seat-card,
+    .seat-left .seat-card,
+    .seat-right .seat-card {
+        width: 125px !important;
+        height: 90px !important;
+        min-height: 90px !important;
+        max-width: 125px !important;
+        box-sizing: border-box;
+    }
+
+}
